@@ -1,6 +1,6 @@
 # Use the official AMD ROCm development base image
 # Pinned to a version (not :latest) so Dependabot can read it and propose bumps as reviewable PRs.
-FROM rocm/dev-ubuntu-24.04:10.1.0-full
+FROM rocm/dev-ubuntu-24.04:10.2.0-full
 
 # Set non-interactive timezone to prevent tzdata from blocking the build
 ENV DEBIAN_FRONTEND=noninteractive
@@ -34,7 +34,7 @@ WORKDIR /app
 
 # Clone a pinned whisper.cpp release. Dependabot cannot see a git clone, so bump this by hand from
 # https://github.com/ggml-org/whisper.cpp/releases.
-ARG WHISPER_CPP_VERSION=v1.9.4
+ARG WHISPER_CPP_VERSION=v1.9.6
 RUN git clone --depth=1 --branch "${WHISPER_CPP_VERSION}" https://github.com/ggml-org/whisper.cpp.git .
 
 # Configure and build with AMD HIP (ROCm) support.
